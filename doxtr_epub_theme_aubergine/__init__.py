@@ -12,9 +12,16 @@ from doxtr_theme_aubergine import (
     ORANGE_VIBRANT,
     WARM_GREY,
 )
-from doxtr_theme_core import deep_update, get_active_theme, register_renderer, sync_color_scheme
+from doxtr_theme_core import (
+    activate_brand_theme,
+    deep_update,
+    get_active_theme,
+    has_explicit_brand_config,
+    register_renderer,
+    sync_color_scheme,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 THEME_DIR = Path(__file__).resolve().parent
 
@@ -47,8 +54,25 @@ def build_aubergine_cover_style(scheme: str = "auto") -> dict[str, str]:
     }
 
 
+def _is_aubergine_epub_active(app: Any) -> bool:
+    builder = getattr(app, "builder", None)
+    if builder is None:
+        return False
+    if not str(getattr(builder, "name", "") or "").lower().startswith("epub"):
+        return False
+    theme = getattr(builder, "theme", None)
+    if theme is not None and hasattr(theme, "get_theme_dirs"):
+        dirs = {Path(str(d)).resolve() for d in theme.get_theme_dirs()}
+        return THEME_DIR.resolve() in dirs
+    return True
+
+
 def _on_config_inited_aubergine_epub(app: Any, config: Any) -> None:
     """Apply Aubergine EPUB cover defaults without overriding user values or foreign brands."""
+    try:
+        app._doxtr_aubergine_epub_cover_applied = True
+    except AttributeError:
+        pass
     active = get_active_theme(config)
     if active.name not in {"aubergine", "core"}:
         return
@@ -60,28 +84,28 @@ def _on_config_inited_aubergine_epub(app: Any, config: Any) -> None:
 
 
 def _on_builder_inited_aubergine_epub(app: Any) -> None:
-    builder = getattr(app, "builder", None)
-    if builder is None:
+    if not _is_aubergine_epub_active(app):
         return
-    if str(getattr(builder, "name", "") or "").lower().startswith("epub"):
-        app.add_css_file("doxtr-epub-aubergine.css", priority=200)
+    if not getattr(app, "_doxtr_aubergine_epub_cover_applied", False):
+        _on_config_inited_aubergine_epub(app, app.config)
+    app.add_css_file("doxtr-epub-aubergine.css", priority=200)
 
 
 def setup(app: Any) -> dict[str, Any]:
     """Sphinx extension entry point for ``doxtr_epub_theme_aubergine``."""
     app.setup_extension("doxtr_epub_theme_core")
 
-    raw_cfg = getattr(getattr(app, "config", None), "_raw_config", None) or {}
     if (
         get_active_theme(app.config).name == "core"
-        and not raw_cfg.get("doxtr_theme_brand")
+        and not has_explicit_brand_config(app.config)
         and "doxtr_theme_aubergine" not in getattr(app, "extensions", {})
     ):
-        app.setup_extension("doxtr_theme_aubergine")
+        activate_brand_theme(app, "aubergine")
 
     app.add_html_theme("doxtr_epub_aubergine", str(THEME_DIR))
+    app.add_html_theme("doxtr_epub_theme_aubergine", str(THEME_DIR))
     app.connect("config-inited", _on_config_inited_aubergine_epub, priority=850)
-    app.connect("builder-inited", _on_builder_inited_aubergine_epub, priority=200)
+    app.connect("builder-inited", _on_builder_inited_aubergine_epub, priority=100)
 
     return {
         "version": __version__,

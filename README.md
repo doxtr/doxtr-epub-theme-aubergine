@@ -17,15 +17,39 @@ pip install doxtr-epub-theme-aubergine
 
 ## Usage
 
-Recommended (orchestrates HTML, PDF, and EPUB together):
+### Auto-Loading for EPUB Builds (No `extensions` Entry Needed)
+
+```python
+# conf.py
+epub_theme = "doxtr_epub_aubergine"  # or "doxtr_epub_theme_aubergine"
+```
+
+### Multi-Format Orchestration (HTML + PDF + EPUB)
 
 ```python
 extensions = ["doxtr_theme_aubergine"]
 ```
 
-Or standalone EPUB configuration:
+Or standalone extension activation:
 
 ```python
 extensions = ["doxtr_epub_theme_aubergine"]
 epub_theme = "doxtr_epub_aubergine"
+```
+
+## Mixing & Matching Themes per Format
+
+Use Aubergine EPUB alongside another HTML or PDF theme — for instance `doxtr_core` HTML + `doxtr_pdf_theme_core` PDF + Aubergine EPUB:
+
+```python
+extensions = ["doxtr_pdf_theme_core"]
+html_theme = "doxtr_core"
+epub_theme = "doxtr_epub_aubergine"
+```
+
+Or use Aubergine colors across formats while overriding individual layouts:
+
+```python
+extensions = ["doxtr_theme_aubergine"]
+epub_theme = "doxtr_epub_core"  # Core EPUB layout styled with Aubergine colors
 ```

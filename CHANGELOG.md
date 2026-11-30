@@ -2,6 +2,14 @@
 
 All notable changes to `doxtr-epub-theme-aubergine` will be documented here.
 
+## [0.2.0] - 2026-11-30
+
+### Added & Fixed
+
+- Added ``epub_theme = "doxtr_epub_aubergine"`` / ``"doxtr_epub_theme_aubergine"`` auto-loading without requiring an entry in ``extensions``.
+- Adopted ``activate_brand_theme()`` and ``has_explicit_brand_config()`` from ``doxtr-theme-core>=0.3.0`` to eliminate extension setup recursion errors.
+- Guarded EPUB hooks with active-theme directory isolation and deferred cover styling cleanly for lazily activated themes.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

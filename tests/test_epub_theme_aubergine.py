@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.2.0"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5
@@ -175,3 +175,104 @@ doxtr_epub_cover_style = {"background_color": "#064E3B"}
     app2 = Sphinx(str(src2), str(src2), str(tmp_path / "out_foreign"), str(tmp_path / "dt2"), buildername="epub")
     assert app2.config.doxtr_active_brand == "emerald_epub_test"
     assert app2.config.doxtr_epub_cover_style == {"background_color": "#064E3B"}
+
+
+def test_autoload_via_epub_theme_and_mix_and_match(tmp_path: Path) -> None:
+    # 1) Zero-extension auto-loading via epub_theme
+    for idx, theme_name in enumerate(("doxtr_epub_aubergine", "doxtr_epub_theme_aubergine")):
+        src = tmp_path / f"auto_aub_{idx}"
+        out = tmp_path / f"out_auto_aub_{idx}"
+        src.mkdir()
+        (src / "conf.py").write_text(
+            f"""
+project = "Auto Aubergine EPUB"
+extensions = []
+epub_theme = "{theme_name}"
+epub_basename = "auto_aub"
+doxtr_color_scheme = "dark"
+""",
+            encoding="utf-8",
+        )
+        (src / "index.rst").write_text("Auto Aub EPUB\n=============\n\nBody.\n", encoding="utf-8")
+        app = Sphinx(str(src), str(src), str(out), str(tmp_path / f"dt_aub_{idx}"), buildername="epub")
+        assert "doxtr_epub_theme_aubergine" in app.extensions
+        assert "doxtr_html_theme_aubergine" not in app.extensions
+        assert "doxtr_pdf_theme_aubergine" not in app.extensions
+        assert app.config.doxtr_active_brand == "aubergine"
+        assert app.config.doxtr_epub_cover_style["background_color"] == "#1A1120"
+        app.build()
+        archive = _validate_epub_archive(out / "auto_aub.epub")
+        tokens = archive["_static/doxtr-epub-tokens.css"].decode("utf-8").lower()
+        assert "#c4b5fd" in tokens
+        assert "_static/doxtr-epub-aubergine.css" in archive
+
+    # 2) Shared Aubergine colors with Core EPUB layout (mix-and-match)
+    src_m = tmp_path / "shared_core_epub"
+    out_m = tmp_path / "out_shared_core_epub"
+    src_m.mkdir()
+    (src_m / "conf.py").write_text(
+        """
+project = "Shared Aubergine Core EPUB"
+extensions = ["doxtr_theme_aubergine"]
+epub_theme = "doxtr_epub_core"
+epub_basename = "shared_core"
+""",
+        encoding="utf-8",
+    )
+    (src_m / "index.rst").write_text("Shared\n======\n\nBody.\n", encoding="utf-8")
+    app_m = Sphinx(str(src_m), str(src_m), str(out_m), str(tmp_path / "dt_shared_m"), buildername="epub")
+    assert "doxtr_epub_theme_core" in app_m.extensions
+    assert "doxtr_epub_theme_aubergine" not in app_m.extensions
+    app_m.build()
+    archive_m = _validate_epub_archive(out_m / "shared_core.epub")
+    tokens_m = archive_m["_static/doxtr-epub-tokens.css"].decode("utf-8").lower()
+    assert "#5b21b6" in tokens_m
+    assert "_static/doxtr-epub-aubergine.css" not in archive_m
+
+
+def test_aubergine_epub_with_preloaded_pdf_core(tmp_path: Path) -> None:
+    import importlib.util
+    from io import StringIO
+
+    src = tmp_path / "preloaded_pdf_epub"
+    out = tmp_path / "out_preloaded_pdf_epub"
+    src.mkdir()
+    has_pdf_core = importlib.util.find_spec("doxtr_pdf_theme_core") is not None
+    preloaded_exts = ["doxtr_pdf_theme_core"] if has_pdf_core else ["doxtr_theme_core"]
+    (src / "conf.py").write_text(
+        f"""
+project = "Preloaded PDF Core EPUB"
+extensions = {preloaded_exts!r}
+epub_theme = "doxtr_epub_aubergine"
+epub_basename = "preloaded_pdf"
+
+def _stale_core_dark(app, config):
+    config.doxtr_dark_semantic_palette = {{"primary": "#AABBDE", "page": "#242424"}}
+
+def setup(app):
+    app.connect("config-inited", _stale_core_dark, priority=900)
+""",
+        encoding="utf-8",
+    )
+    (src / "index.rst").write_text("Preloaded EPUB\n==============\n\nBody.\n", encoding="utf-8")
+    warn = StringIO()
+    app = Sphinx(
+        str(src),
+        str(src),
+        str(out),
+        str(tmp_path / "dt_preloaded_epub"),
+        buildername="epub",
+        status=None,
+        warning=warn,
+    )
+    assert "maximum recursion depth exceeded" not in warn.getvalue().lower()
+    assert "Could not load renderer" not in warn.getvalue()
+    assert app.config.doxtr_active_brand == "aubergine"
+    assert "doxtr_pdf_theme_aubergine" not in app.extensions
+    assert app.config.doxtr_epub_cover_style["background_color"] == "#2C001E"
+    app.build()
+    archive = _validate_epub_archive(out / "preloaded_pdf.epub")
+    tokens = archive["_static/doxtr-epub-tokens.css"].decode("utf-8").lower()
+    assert "#5b21b6" in tokens
+    assert "#111015" in tokens
+    assert "_static/doxtr-epub-aubergine.css" in archive
