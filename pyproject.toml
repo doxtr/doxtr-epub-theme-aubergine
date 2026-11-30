@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doxtr-epub-theme-aubergine"
+version = "0.1.0"
+authors = [{ name = "Jens Frey" }]
+description = "Aubergine Sphinx EPUB3 theme featuring light/dark Aubergine palettes and seamless doxtr-theme-core integration."
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: Sphinx :: Extension",
+    "Framework :: Sphinx :: Theme",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Documentation :: Sphinx",
+]
+dependencies = [
+    "doxtr-theme-core>=0.2.0",
+    "doxtr-theme-aubergine>=0.1.0",
+    "doxtr-epub-theme-core>=0.1.1",
+    "Sphinx>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/doxtr/doxtr-epub-theme-aubergine"
+Repository = "https://github.com/doxtr/doxtr-epub-theme-aubergine"
+Issues = "https://github.com/doxtr/doxtr-epub-theme-aubergine/issues"
+
+[project.entry-points."sphinx.html_themes"]
+doxtr_epub_aubergine = "doxtr_epub_theme_aubergine"
+
+[project.entry-points."doxtr.renderers"]
+epub_aubergine = "doxtr_epub_theme_aubergine"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["doxtr_epub_theme_aubergine*"]
+
+[tool.setuptools.package-data]
+doxtr_epub_theme_aubergine = [
+    "theme.conf",
+    "static/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
