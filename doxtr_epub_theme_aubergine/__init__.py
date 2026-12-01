@@ -21,7 +21,7 @@ from doxtr_theme_core import (
     sync_color_scheme,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 THEME_DIR = Path(__file__).resolve().parent
 
@@ -74,7 +74,9 @@ def _on_config_inited_aubergine_epub(app: Any, config: Any) -> None:
     except AttributeError:
         pass
     active = get_active_theme(config)
-    if active.name not in {"aubergine", "core"}:
+    if active.name != "aubergine" and not (
+        active.name == "core" and not has_explicit_brand_config(config)
+    ):
         return
     is_dark = sync_color_scheme(config)
     scheme = "dark" if is_dark else str(getattr(config, "doxtr_color_scheme", "auto") or "auto").lower()

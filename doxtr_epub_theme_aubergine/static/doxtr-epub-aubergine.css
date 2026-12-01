@@ -65,8 +65,14 @@ table.docutils thead th {
   background-color: #5B21B6;
   background-color: var(--dd-primary, #5B21B6);
   color: #FFFFFF;
-  color: var(--dd-bg, #FFFFFF);
+  color: var(--dd-on-primary, var(--dd-bg, #FFFFFF));
   border-color: var(--dd-primary, #5B21B6);
+}
+
+table.docutils thead th p,
+table.docutils thead th a {
+  color: inherit;
+  margin: 0;
 }
 
 table.docutils tbody tr:nth-child(odd) {
@@ -98,13 +104,15 @@ blockquote.epigraph {
   font-style: italic;
 }
 
-/* Explicit dark fallbacks for legacy EPUB readers */
+/* Explicit dark fallbacks for legacy EPUB readers; CSS custom properties win in EPUB3 */
 body.doxtr-scheme-dark,
 body.dark,
 html.dark body,
 html[data-theme="dark"] body {
   background-color: #111015;
+  background-color: var(--dd-bg, #111015);
   color: #F3F1F8;
+  color: var(--dd-text, #F3F1F8);
 }
 
 body.doxtr-scheme-dark h1,
@@ -112,7 +120,9 @@ body.dark h1,
 html.dark h1,
 html[data-theme="dark"] h1 {
   color: #C4B5FD;
+  color: var(--dd-primary, #C4B5FD);
   border-bottom-color: #FB923C;
+  border-bottom-color: var(--dd-accent, #FB923C);
 }
 
 body.doxtr-scheme-dark h2,
@@ -120,7 +130,9 @@ body.dark h2,
 html.dark h2,
 html[data-theme="dark"] h2 {
   color: #60A5FA;
+  color: var(--dd-secondary, #60A5FA);
   border-bottom-color: #362F45;
+  border-bottom-color: var(--dd-border, #362F45);
 }
 
 body.doxtr-scheme-dark a,
@@ -128,25 +140,77 @@ body.dark a,
 html.dark a,
 html[data-theme="dark"] a {
   color: #60A5FA;
+  color: var(--dd-link, var(--dd-secondary, #60A5FA));
+}
+
+body.doxtr-scheme-dark table.docutils thead th,
+body.dark table.docutils thead th,
+html.dark table.docutils thead th,
+html[data-theme="dark"] table.docutils thead th {
+  background-color: #C4B5FD;
+  background-color: var(--dd-primary, #C4B5FD);
+  color: #111015;
+  color: var(--dd-on-primary, var(--dd-bg, #111015));
+  border-color: var(--dd-primary, #C4B5FD);
+}
+
+body.doxtr-scheme-dark table.docutils tbody tr:nth-child(odd),
+body.dark table.docutils tbody tr:nth-child(odd),
+html.dark table.docutils tbody tr:nth-child(odd),
+html[data-theme="dark"] table.docutils tbody tr:nth-child(odd) {
+  background-color: #1A1721;
+  background-color: var(--dd-surface, #1A1721);
+}
+
+body.doxtr-scheme-dark table.docutils tbody tr:nth-child(even),
+body.dark table.docutils tbody tr:nth-child(even),
+html.dark table.docutils tbody tr:nth-child(even),
+html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
+  background-color: #111015;
+  background-color: var(--dd-bg, #111015);
 }
 
 @media (prefers-color-scheme: dark) {
   body.doxtr-scheme-auto {
     background-color: #111015;
+    background-color: var(--dd-bg, #111015);
     color: #F3F1F8;
+    color: var(--dd-text, #F3F1F8);
   }
   body.doxtr-scheme-auto h1 {
     color: #C4B5FD;
+    color: var(--dd-primary, #C4B5FD);
     border-bottom-color: #FB923C;
+    border-bottom-color: var(--dd-accent, #FB923C);
   }
   body.doxtr-scheme-auto h2 {
     color: #60A5FA;
+    color: var(--dd-secondary, #60A5FA);
     border-bottom-color: #362F45;
+    border-bottom-color: var(--dd-border, #362F45);
+  }
+  body.doxtr-scheme-auto table.docutils thead th {
+    background-color: #C4B5FD;
+    background-color: var(--dd-primary, #C4B5FD);
+    color: #111015;
+    color: var(--dd-on-primary, var(--dd-bg, #111015));
+    border-color: var(--dd-primary, #C4B5FD);
+  }
+  body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd) {
+    background-color: #1A1721;
+    background-color: var(--dd-surface, #1A1721);
+  }
+  body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even) {
+    background-color: #111015;
+    background-color: var(--dd-bg, #111015);
   }
   body.doxtr-scheme-auto div.admonition,
   body.doxtr-scheme-auto div.highlight {
     background-color: #1A1721;
+    background-color: var(--dd-surface, #1A1721);
     color: #F3F1F8;
+    color: var(--dd-text, #F3F1F8);
     border-color: #362F45;
+    border-color: var(--dd-border, #362F45);
   }
 }

@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.2.0"
+    assert __version__ == "0.3.0"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5
@@ -276,3 +276,138 @@ def setup(app):
     assert "#5b21b6" in tokens
     assert "#111015" in tokens
     assert "_static/doxtr-epub-aubergine.css" in archive
+
+
+def test_epub_aubergine_preserves_foreign_brand_dark_tokens_and_cover(tmp_path: Path) -> None:
+    src = tmp_path / "foreign_epub"
+    out = tmp_path / "out_foreign_epub"
+    src.mkdir()
+    (src / "conf.py").write_text(
+        """
+from doxtr_theme_core import BrandConfig, ColorPalette, ThemeSpec
+
+project = "Foreign Brand EPUB"
+extensions = ["doxtr_epub_theme_aubergine"]
+epub_theme = "doxtr_epub_aubergine"
+epub_basename = "foreign_brand"
+doxtr_color_scheme = "dark"
+doxtr_theme_spec = ThemeSpec(
+    name="sepia_brand",
+    light=ColorPalette(
+        primary="#268BD2",
+        secondary="#2AA198",
+        accent="#CB4B16",
+        page="#FDF6E3",
+        text="#586E75",
+        surface="#EEE8D5",
+        border="#93A1A1",
+    ),
+    dark=ColorPalette(
+        primary="#268BD2",
+        secondary="#2AA198",
+        accent="#CB4B16",
+        page="#002B36",
+        text="#839496",
+        text_muted="#93A1A1",
+        surface="#073642",
+        surface_alt="#002B36",
+        border="#586E75",
+        extra={"link": "#268BD2"},
+    ),
+    branding=BrandConfig(name="sepia_brand", display_name="Sepia", tagline="Sepia Edition"),
+)
+""",
+        encoding="utf-8",
+    )
+    (src / "index.rst").write_text("Foreign\n=======\n\nBody `link <https://example.com>`_.\n", encoding="utf-8")
+
+    app = Sphinx(str(src), str(src), str(out), str(tmp_path / "dt_foreign"), buildername="epub")
+    app.build()
+
+    archive = _validate_epub_archive(out / "foreign_brand.epub")
+    aub_css = archive["_static/doxtr-epub-aubergine.css"].decode("utf-8")
+    assert "background-color: var(--dd-bg, #111015);" in aub_css
+    assert "color: var(--dd-text, #F3F1F8);" in aub_css
+    assert "color: var(--dd-link, var(--dd-secondary, #60A5FA));" in aub_css
+
+    tokens = archive["_static/doxtr-epub-tokens.css"].decode("utf-8")
+    assert "--dd-bg: #002B36;" in tokens
+    assert "--dd-surface: #073642;" in tokens
+    assert "#111015" not in tokens
+
+    cover_svg = archive["_static/doxtr-epub-cover.svg"].decode("utf-8")
+    assert "#002B36" in cover_svg
+    assert "Sepia Edition" in cover_svg
+    assert "Aubergine Edition" not in cover_svg
+
+
+def test_aubergine_epub_sphinx_needs_tables_light_and_dark(tmp_path: Path) -> None:
+    from doxtr_epub_theme_core.tokens import resolve_epub_palettes
+
+    for scheme in ("light", "dark", "auto"):
+        src = tmp_path / f"aub_needs_{scheme}"
+        out = tmp_path / f"out_aub_needs_{scheme}"
+        src.mkdir()
+        (src / "conf.py").write_text(
+            f"""
+project = "Aubergine Needs EPUB"
+author = "Doxtr"
+extensions = ["doxtr_theme_aubergine", "sphinx_needs"]
+epub_basename = "aub_needs_{scheme}"
+doxtr_color_scheme = {scheme!r}
+""",
+            encoding="utf-8",
+        )
+        (src / "index.rst").write_text(
+            """
+Aubergine EPUB Needs
+====================
+
+.. req:: Aub Req
+   :id: AUBE_001
+   :status: implemented
+
+   Cross-reference :need:`AUBE_002`.
+
+.. spec:: Aub Spec
+   :id: AUBE_002
+   :status: open
+   :links: AUBE_001
+
+   Second need item.
+
+.. needtable:: Aub Needs Table
+   :columns: id, title, status
+   :style: datatables
+   :style_row: needs_[[copy('status')]]
+""",
+            encoding="utf-8",
+        )
+        app = Sphinx(str(src), str(src), str(out), str(tmp_path / f"dt_aub_{scheme}"), buildername="epub")
+        app.build()
+
+        archive = _validate_epub_archive(out / f"aub_needs_{scheme}.epub")
+        assert "_static/doxtr-epub-needs.css" in archive
+        aub_css = archive["_static/doxtr-epub-aubergine.css"].decode("utf-8")
+        assert "table.docutils thead th p" in aub_css
+        assert "var(--dd-on-primary" in aub_css
+
+        needs_css = archive["_static/doxtr-epub-needs.css"].decode("utf-8")
+        for forbidden in ("light-dark(", "color-mix(", ":has("):
+            assert forbidden not in needs_css
+        if scheme == "dark":
+            assert "#111015" in needs_css.lower()
+            assert "#c4b5fd" in needs_css.lower()
+        else:
+            assert "#5b21b6" in needs_css.lower()
+
+        idx_xhtml = archive["index.xhtml"].decode("utf-8")
+        assert idx_xhtml.index("modern.css") < idx_xhtml.index("doxtr-epub-needs.css")
+
+        _, lp, dp, wcag, _, _ = resolve_epub_palettes(app.config)
+        for pal in (lp, dp):
+            assert get_contrast_ratio(pal["on_primary"], pal["primary"]) >= wcag
+            for tone in ("success", "danger", "warning", "info"):
+                tint = pal[f"tint_{tone}"]
+                assert get_contrast_ratio(pal["text"], tint) >= wcag
+                assert get_contrast_ratio(pal["link"], tint) >= wcag
