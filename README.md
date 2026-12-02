@@ -53,3 +53,14 @@ Or use Aubergine colors across formats while overriding individual layouts:
 extensions = ["doxtr_theme_aubergine"]
 epub_theme = "doxtr_epub_core"  # Core EPUB layout styled with Aubergine colors
 ```
+
+## Preview
+
+Rendered from [doxamples](https://github.com/doxtr/doxamples).
+
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![Aubergine EPUB Light](previews/doxamples-epub-aubergine-light.png) | ![Aubergine EPUB Dark](previews/doxamples-epub-aubergine-dark.png) |
+
+- **EPUB3 (Auto light/dark):** [`previews/doxamples-epub-aubergine.epub`](previews/doxamples-epub-aubergine.epub)
+

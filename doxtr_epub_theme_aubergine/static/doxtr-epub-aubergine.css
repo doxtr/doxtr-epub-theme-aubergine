@@ -214,3 +214,94 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
     border-color: var(--dd-border, #362F45);
   }
 }
+
+/* Apple Books internal dark/gray/night theme hooks (separate rule blocks for CSS parser safety) */
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto {
+  background-color: #111015;
+  background-color: var(--dd-bg, #111015);
+  color: #F3F1F8;
+  color: var(--dd-text, #F3F1F8);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto h1,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto h1,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto h1,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto h1,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto h1 {
+  color: #C4B5FD;
+  color: var(--dd-primary, #C4B5FD);
+  border-bottom-color: #FB923C;
+  border-bottom-color: var(--dd-accent, #FB923C);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto h2,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto h2,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto h2,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto h2,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto h2 {
+  color: #60A5FA;
+  color: var(--dd-secondary, #60A5FA);
+  border-bottom-color: #362F45;
+  border-bottom-color: var(--dd-border, #362F45);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto a,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto a,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto a,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto a,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto a {
+  color: #60A5FA;
+  color: var(--dd-link, var(--dd-secondary, #60A5FA));
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils thead th {
+  background-color: #C4B5FD;
+  background-color: var(--dd-primary, #C4B5FD);
+  color: #111015;
+  color: var(--dd-on-primary, var(--dd-bg, #111015));
+  border-color: var(--dd-primary, #C4B5FD);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd) {
+  background-color: #1A1721;
+  background-color: var(--dd-surface, #1A1721);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even) {
+  background-color: #111015;
+  background-color: var(--dd-bg, #111015);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.admonition,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.highlight,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.admonition,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.highlight,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.admonition,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.highlight,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.admonition,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.highlight,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.admonition,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.highlight {
+  background-color: #1A1721;
+  background-color: var(--dd-surface, #1A1721);
+  color: #F3F1F8;
+  color: var(--dd-text, #F3F1F8);
+  border-color: #362F45;
+  border-color: var(--dd-border, #362F45);
+}

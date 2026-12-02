@@ -21,7 +21,7 @@ from doxtr_theme_core import (
     sync_color_scheme,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 THEME_DIR = Path(__file__).resolve().parent
 

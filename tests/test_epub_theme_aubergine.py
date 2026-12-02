@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.3.0"
+    assert __version__ == "0.3.1"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5
@@ -411,3 +411,46 @@ Aubergine EPUB Needs
                 tint = pal[f"tint_{tone}"]
                 assert get_contrast_ratio(pal["text"], tint) >= wcag
                 assert get_contrast_ratio(pal["link"], tint) >= wcag
+
+
+def test_aubergine_epub_links_and_apple_books_dark_hooks(tmp_path: Path) -> None:
+    for scheme in ("auto", "light", "dark"):
+        src = tmp_path / f"aub_links_{scheme}"
+        out = tmp_path / f"out_aub_links_{scheme}"
+        src.mkdir()
+        (src / "conf.py").write_text(
+            f"""
+project = "Aubergine Links EPUB"
+author = "Doxtr"
+extensions = ["doxtr_theme_aubergine"]
+epub_basename = "aub_links_{scheme}"
+doxtr_color_scheme = {scheme!r}
+""",
+            encoding="utf-8",
+        )
+        (src / "index.rst").write_text(
+            """
+Links Test
+==========
+
+See `sphinxcontrib.plantuml <https://plantuml.com/>`_ for diagrams.
+""",
+            encoding="utf-8",
+        )
+        app = Sphinx(str(src), str(src), str(out), str(tmp_path / f"dt_links_{scheme}"), buildername="epub")
+        assert app.config.epub_show_urls == "no"
+        app.build()
+
+        archive = _validate_epub_archive(out / f"aub_links_{scheme}.epub")
+        idx_xhtml = archive["index.xhtml"].decode("utf-8")
+        assert 'href="https://plantuml.com/"' in idx_xhtml
+        assert ">sphinxcontrib.plantuml<" in idx_xhtml
+        assert 'class="link-target"' not in idx_xhtml
+        assert "[https://plantuml.com/]" not in idx_xhtml
+        assert re.search(r"<html\b[^>]*ibooks-dark-theme-use-custom-text-color", idx_xhtml)
+
+        if scheme == "auto":
+            tokens = archive["_static/doxtr-epub-tokens.css"].decode("utf-8")
+            aub_css = archive["_static/doxtr-epub-aubergine.css"].decode("utf-8")
+            assert ':root[__ibooks_internal_theme*="Night"]' in tokens
+            assert ':root[__ibooks_internal_theme*="Night"]' in aub_css

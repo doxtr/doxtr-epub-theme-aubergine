@@ -2,6 +2,15 @@
 
 All notable changes to `doxtr-epub-theme-aubergine` will be documented here.
 
+## [0.3.1] - 2026-12-02
+
+### Fixed
+
+- **Apple Books dark-mode CSS & dark image switching.** Add explicit dark-mode
+  image switching rules and contrast styling matching `doxtr-epub-theme-core>=0.4.0`.
+- **External URL suffix suppression.** Align default external link rendering
+  with clickable EPUB links (no trailing bracketed URL suffix).
+
 ## [0.2.0] - 2026-11-30
 
 ### Added & Fixed
