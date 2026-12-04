@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.3.2"
+    assert __version__ == "0.3.3"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5
@@ -100,12 +100,20 @@ Aubergine EPUB
         assert "_static/doxtr-epub-core.css" in archive
         assert "_static/doxtr-epub-tokens.css" in archive
         assert "_static/doxtr-epub-cover.svg" in archive
+        ttf_entries = [n for n in archive if n.startswith("_static/fonts/") and n.endswith(".ttf")]
+        assert len(ttf_entries) == 12
+        opf_text = archive["content.opf"].decode("utf-8")
+        assert "Ubuntu-Regular.ttf" in opf_text
+        assert "UbuntuMono-Regular.ttf" in opf_text
         # Ensure HTML theme web assets are never mixed into EPUB archives
         assert "_static/doxtr-core.js" not in archive
         assert "_static/doxtr-nav.js" not in archive
         assert "_static/doxtr-search.js" not in archive
 
         tokens = archive["_static/doxtr-epub-tokens.css"].decode("utf-8")
+        assert "@font-face" in tokens
+        assert "Ubuntu-Regular.ttf" in tokens
+        assert "UbuntuMono-Regular.ttf" in tokens
         cover_svg = archive["_static/doxtr-epub-cover.svg"].decode("utf-8")
         assert "Aubergine EPUB Book" in cover_svg
         assert "light-dark(" not in tokens
@@ -454,3 +462,30 @@ See `sphinxcontrib.plantuml <https://plantuml.com/>`_ for diagrams.
             aub_css = archive["_static/doxtr-epub-aubergine.css"].decode("utf-8")
             assert ':root[__ibooks_internal_theme*="Night"]' in tokens
             assert ':root[__ibooks_internal_theme*="Night"]' in aub_css
+
+
+def test_zero_extension_aubergine_epub_embeds_bundled_ubuntu_fonts(tmp_path: Path) -> None:
+    src = tmp_path / "zero_ext_aub_fonts"
+    out = tmp_path / "out_zero_ext_aub_fonts"
+    src.mkdir()
+    (src / "conf.py").write_text(
+        """
+project = "Zero Ext Aubergine EPUB Fonts"
+extensions = []
+epub_theme = "doxtr_epub_aubergine"
+epub_basename = "zero_ext_fonts"
+""",
+        encoding="utf-8",
+    )
+    (src / "index.rst").write_text("Fonts\n=====\n\nBody text and ``code()``.\n", encoding="utf-8")
+    app = Sphinx(str(src), str(src), str(out), str(tmp_path / "dt_zero_fonts"), buildername="epub")
+    assert app.config.doxtr_epub_embed_fonts is True
+    app.build()
+
+    archive = _validate_epub_archive(out / "zero_ext_fonts.epub")
+    ttf_entries = [n for n in archive if n.startswith("_static/fonts/") and n.endswith(".ttf")]
+    assert len(ttf_entries) == 12
+    tokens = archive["_static/doxtr-epub-tokens.css"].decode("utf-8")
+    assert "@font-face" in tokens
+    assert "Ubuntu-Light.ttf" in tokens
+    assert "UbuntuMono-Regular.ttf" in tokens
