@@ -61,26 +61,60 @@ div.highlights {
   margin: 1em 0;
 }
 
-table.docutils thead th {
-  background-color: #5B21B6;
-  background-color: var(--dd-primary, #5B21B6);
-  color: #FFFFFF;
-  color: var(--dd-on-primary, var(--dd-bg, #FFFFFF));
-  border-color: var(--dd-primary, #5B21B6);
+table.docutils thead th,
+table.doto-table thead th,
+table.doto-archive-table thead th,
+table.doxtr-secops-summary-table thead th,
+table.NEEDS_TABLE thead th,
+table.NEEDS_DATATABLES thead th {
+  background-color: #F2ECF9;
+  background-color: var(--dd-surface-alt, #F2ECF9);
+  color: #5B21B6;
+  color: var(--dd-primary, #5B21B6);
+  -webkit-text-fill-color: #5B21B6;
+  -webkit-text-fill-color: var(--dd-primary, #5B21B6);
+  border-color: #D5CBE3;
+  border-color: var(--dd-border, #D5CBE3);
+  border-top: 2px solid #5B21B6;
+  border-top: 2px solid var(--dd-primary, #5B21B6);
+  border-bottom: 2px solid #5B21B6;
+  border-bottom: 2px solid var(--dd-primary, #5B21B6);
 }
 
 table.docutils thead th p,
-table.docutils thead th a {
+table.docutils thead th a,
+table.docutils thead th span,
+table.docutils thead th strong,
+table.docutils thead th em,
+table.docutils thead th code,
+table.doto-table thead th p,
+table.doto-table thead th a,
+table.doto-table thead th span,
+table.doto-archive-table thead th p,
+table.doto-archive-table thead th a,
+table.doxtr-secops-summary-table thead th p,
+table.doxtr-secops-summary-table thead th a,
+table.NEEDS_TABLE thead th p,
+table.NEEDS_TABLE thead th a,
+table.NEEDS_DATATABLES thead th p,
+table.NEEDS_DATATABLES thead th a {
   color: inherit;
+  -webkit-text-fill-color: currentColor;
   margin: 0;
 }
 
-table.docutils tbody tr:nth-child(odd) {
+table.docutils tbody tr:nth-child(odd),
+table.doto-table tbody tr:nth-child(odd),
+table.doto-archive-table tbody tr:nth-child(odd),
+table.doxtr-secops-summary-table tbody tr:nth-child(odd) {
   background-color: #FAF8FC;
   background-color: var(--dd-surface, #FAF8FC);
 }
 
-table.docutils tbody tr:nth-child(even) {
+table.docutils tbody tr:nth-child(even),
+table.doto-table tbody tr:nth-child(even),
+table.doto-archive-table tbody tr:nth-child(even),
+table.doxtr-secops-summary-table tbody tr:nth-child(even) {
   background-color: #FFFFFF;
   background-color: var(--dd-bg, #FFFFFF);
 }
@@ -144,17 +178,32 @@ html[data-theme="dark"] a {
 }
 
 body.doxtr-scheme-dark table.docutils thead th,
+body.doxtr-scheme-dark table.doto-table thead th,
+body.doxtr-scheme-dark table.doto-archive-table thead th,
+body.doxtr-scheme-dark table.doxtr-secops-summary-table thead th,
+body.doxtr-scheme-dark table.NEEDS_TABLE thead th,
+body.doxtr-scheme-dark table.NEEDS_DATATABLES thead th,
 body.dark table.docutils thead th,
 html.dark table.docutils thead th,
 html[data-theme="dark"] table.docutils thead th {
-  background-color: #C4B5FD;
-  background-color: var(--dd-primary, #C4B5FD);
-  color: #111015;
-  color: var(--dd-on-primary, var(--dd-bg, #111015));
-  border-color: var(--dd-primary, #C4B5FD);
+  background-color: #241F2E;
+  background-color: var(--dd-surface-alt, #241F2E);
+  color: #F3F1F8;
+  color: var(--dd-text, #F3F1F8);
+  -webkit-text-fill-color: #F3F1F8;
+  -webkit-text-fill-color: var(--dd-text, #F3F1F8);
+  border-color: #362F45;
+  border-color: var(--dd-border, #362F45);
+  border-top-color: #C4B5FD;
+  border-top-color: var(--dd-primary, #C4B5FD);
+  border-bottom-color: #C4B5FD;
+  border-bottom-color: var(--dd-primary, #C4B5FD);
 }
 
 body.doxtr-scheme-dark table.docutils tbody tr:nth-child(odd),
+body.doxtr-scheme-dark table.doto-table tbody tr:nth-child(odd),
+body.doxtr-scheme-dark table.doto-archive-table tbody tr:nth-child(odd),
+body.doxtr-scheme-dark table.doxtr-secops-summary-table tbody tr:nth-child(odd),
 body.dark table.docutils tbody tr:nth-child(odd),
 html.dark table.docutils tbody tr:nth-child(odd),
 html[data-theme="dark"] table.docutils tbody tr:nth-child(odd) {
@@ -163,6 +212,9 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(odd) {
 }
 
 body.doxtr-scheme-dark table.docutils tbody tr:nth-child(even),
+body.doxtr-scheme-dark table.doto-table tbody tr:nth-child(even),
+body.doxtr-scheme-dark table.doto-archive-table tbody tr:nth-child(even),
+body.doxtr-scheme-dark table.doxtr-secops-summary-table tbody tr:nth-child(even),
 body.dark table.docutils tbody tr:nth-child(even),
 html.dark table.docutils tbody tr:nth-child(even),
 html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
@@ -189,18 +241,36 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
     border-bottom-color: #362F45;
     border-bottom-color: var(--dd-border, #362F45);
   }
-  body.doxtr-scheme-auto table.docutils thead th {
-    background-color: #C4B5FD;
-    background-color: var(--dd-primary, #C4B5FD);
-    color: #111015;
-    color: var(--dd-on-primary, var(--dd-bg, #111015));
-    border-color: var(--dd-primary, #C4B5FD);
+  body.doxtr-scheme-auto table.docutils thead th,
+  body.doxtr-scheme-auto table.doto-table thead th,
+  body.doxtr-scheme-auto table.doto-archive-table thead th,
+  body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+  body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+  body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th {
+    background-color: #241F2E;
+    background-color: var(--dd-surface-alt, #241F2E);
+    color: #F3F1F8;
+    color: var(--dd-text, #F3F1F8);
+    -webkit-text-fill-color: #F3F1F8;
+    -webkit-text-fill-color: var(--dd-text, #F3F1F8);
+    border-color: #362F45;
+    border-color: var(--dd-border, #362F45);
+    border-top-color: #C4B5FD;
+    border-top-color: var(--dd-primary, #C4B5FD);
+    border-bottom-color: #C4B5FD;
+    border-bottom-color: var(--dd-primary, #C4B5FD);
   }
-  body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd) {
+  body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+  body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(odd),
+  body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(odd),
+  body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(odd) {
     background-color: #1A1721;
     background-color: var(--dd-surface, #1A1721);
   }
-  body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even) {
+  body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+  body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(even),
+  body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(even),
+  body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(even) {
     background-color: #111015;
     background-color: var(--dd-bg, #111015);
   }
@@ -259,31 +329,93 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
 }
 
 :root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doto-table thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th,
 :root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doto-table thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th,
 :root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doto-table thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th,
 :root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils thead th,
-:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils thead th {
-  background-color: #C4B5FD;
-  background-color: var(--dd-primary, #C4B5FD);
-  color: #111015;
-  color: var(--dd-on-primary, var(--dd-bg, #111015));
-  border-color: var(--dd-primary, #C4B5FD);
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doto-table thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doto-table thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th {
+  background-color: #241F2E;
+  background-color: var(--dd-surface-alt, #241F2E);
+  color: #F3F1F8;
+  color: var(--dd-text, #F3F1F8);
+  -webkit-text-fill-color: #F3F1F8;
+  -webkit-text-fill-color: var(--dd-text, #F3F1F8);
+  border-color: #362F45;
+  border-color: var(--dd-border, #362F45);
+  border-top-color: #C4B5FD;
+  border-top-color: var(--dd-primary, #C4B5FD);
+  border-bottom-color: #C4B5FD;
+  border-bottom-color: var(--dd-primary, #C4B5FD);
 }
 
 :root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(odd),
 :root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(odd),
 :root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(odd),
 :root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
-:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd) {
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(odd),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(odd) {
   background-color: #1A1721;
   background-color: var(--dd-surface, #1A1721);
 }
 
 :root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(even),
 :root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(even),
 :root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(even),
 :root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
-:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even) {
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doto-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doto-archive-table tbody tr:nth-child(even),
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.doxtr-secops-summary-table tbody tr:nth-child(even) {
   background-color: #111015;
   background-color: var(--dd-bg, #111015);
 }

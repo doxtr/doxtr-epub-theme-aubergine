@@ -2,6 +2,13 @@
 
 All notable changes to `doxtr-epub-theme-aubergine` will be documented here.
 
+## [0.4.0] - 2026-12-06
+
+### Changed & Fixed
+
+- **Apple Books dark-mode table header contrast.** Use surface-alt table header backgrounds (`#F2ECF9` light / `#241F2E` dark) paired with high-contrast text and `-webkit-text-fill-color` overrides across Sphinx, `doxtr-doto`, `doxtr-secops`, and `sphinx-needs` tables so headers stay legible under Apple Books Night/dark overrides.
+- **Require `doxtr-epub-theme-core>=0.5.0`** for title-page bookshelf covers, full-screen layered SVG part dividers, and table interaction hints.
+
 ## [0.3.4] - 2026-12-06
 
 ### Updated

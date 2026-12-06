@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.3.4"
+    assert __version__ == "0.4.0"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5
@@ -99,12 +99,17 @@ Aubergine EPUB
         assert "_static/doxtr-epub-aubergine.css" in archive
         assert "_static/doxtr-epub-core.css" in archive
         assert "_static/doxtr-epub-tokens.css" in archive
-        assert "_static/doxtr-epub-cover.svg" in archive
+        assert "_static/doxtr-epub-cover.png" in archive
+        from io import BytesIO
+
+        with Image.open(BytesIO(archive["_static/doxtr-epub-cover.png"])) as cov_im:
+            assert cov_im.width >= 600 and cov_im.height >= 900
         ttf_entries = [n for n in archive if n.startswith("_static/fonts/") and n.endswith(".ttf")]
         assert len(ttf_entries) == 12
         opf_text = archive["content.opf"].decode("utf-8")
         assert "Ubuntu-Regular.ttf" in opf_text
         assert "UbuntuMono-Regular.ttf" in opf_text
+        assert 'properties="cover-image"' in opf_text
         # Ensure HTML theme web assets are never mixed into EPUB archives
         assert "_static/doxtr-core.js" not in archive
         assert "_static/doxtr-nav.js" not in archive
@@ -114,8 +119,6 @@ Aubergine EPUB
         assert "@font-face" in tokens
         assert "Ubuntu-Regular.ttf" in tokens
         assert "UbuntuMono-Regular.ttf" in tokens
-        cover_svg = archive["_static/doxtr-epub-cover.svg"].decode("utf-8")
-        assert "Aubergine EPUB Book" in cover_svg
         assert "light-dark(" not in tokens
 
         pyg_css = archive["_static/pygments.css"].decode("utf-8")
@@ -343,10 +346,14 @@ doxtr_theme_spec = ThemeSpec(
     assert "--dd-surface: #073642;" in tokens
     assert "#111015" not in tokens
 
-    cover_svg = archive["_static/doxtr-epub-cover.svg"].decode("utf-8")
-    assert "#002B36" in cover_svg
-    assert "Sepia Edition" in cover_svg
-    assert "Aubergine Edition" not in cover_svg
+    assert "_static/doxtr-epub-cover.png" in archive
+    from io import BytesIO
+
+    with Image.open(BytesIO(archive["_static/doxtr-epub-cover.png"])) as cov_im:
+        assert cov_im.width >= 600 and cov_im.height >= 900
+        px = cov_im.getpixel((5, cov_im.height // 2))
+        # Dark sepia accent/bg should dominate rather than Aubergine purple
+        assert px != (91, 33, 182)
 
 
 def test_aubergine_epub_sphinx_needs_tables_light_and_dark(tmp_path: Path) -> None:
@@ -398,7 +405,10 @@ Aubergine EPUB Needs
         assert "_static/doxtr-epub-needs.css" in archive
         aub_css = archive["_static/doxtr-epub-aubergine.css"].decode("utf-8")
         assert "table.docutils thead th p" in aub_css
-        assert "var(--dd-on-primary" in aub_css
+        assert "var(--dd-surface-alt" in aub_css
+        assert "-webkit-text-fill-color:" in aub_css
+        assert "var(--dd-on-primary" not in aub_css
+        assert not re.search(r"(?<![-\w])color:\s*#111015", aub_css)
 
         needs_css = archive["_static/doxtr-epub-needs.css"].decode("utf-8")
         for forbidden in ("light-dark(", "color-mix(", ":has("):
@@ -489,3 +499,21 @@ epub_basename = "zero_ext_fonts"
     assert "@font-face" in tokens
     assert "Ubuntu-Light.ttf" in tokens
     assert "UbuntuMono-Regular.ttf" in tokens
+
+
+def test_aubergine_table_header_apple_books_contrast_resilience() -> None:
+    css = (
+        Path(__file__).resolve().parent.parent
+        / "doxtr_epub_theme_aubergine"
+        / "static"
+        / "doxtr-epub-aubergine.css"
+    ).read_text(encoding="utf-8")
+    assert not re.search(r"(?<![-\w])color:\s*#111015", css)
+    assert "-webkit-text-fill-color: #5B21B6;" in css
+    assert "-webkit-text-fill-color: #F3F1F8;" in css
+    # Light header text (#5B21B6) stays >= 4.5:1 on both tinted surface-alt and stripped #FFFFFF
+    assert get_contrast_ratio("#5B21B6", "#F2ECF9") >= 4.5
+    assert get_contrast_ratio("#5B21B6", "#FFFFFF") >= 4.5
+    # Dark header text (#F3F1F8) stays >= 4.5:1 on both dark surface-alt and forced #000000
+    assert get_contrast_ratio("#F3F1F8", "#241F2E") >= 4.5
+    assert get_contrast_ratio("#F3F1F8", "#000000") >= 4.5
