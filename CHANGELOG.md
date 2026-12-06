@@ -2,6 +2,16 @@
 
 All notable changes to `doxtr-epub-theme-aubergine` will be documented here.
 
+## [0.3.4] - 2026-12-06
+
+### Updated
+
+- Rebuilt theme preview EPUB3 and light/dark screenshots against Doxamples v1.3.0 and `doxtr-secops` v0.1.2.
+
+## [0.3.3] - 2026-12-03
+
+- Bundled Ubuntu and Ubuntu Mono EPUB3 font embedding.
+
 ## [0.3.2] - 2026-12-03
 
 ### Updated

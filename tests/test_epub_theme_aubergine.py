@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.3.3"
+    assert __version__ == "0.3.4"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5

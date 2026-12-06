@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doxtr-epub-theme-aubergine"
-version = "0.3.3"
+version = "0.3.4"
 authors = [{ name = "Jens Frey" }]
 description = "Aubergine Sphinx EPUB3 theme featuring light/dark Aubergine palettes and seamless doxtr-theme-core integration."
 readme = "README.md"
