@@ -130,6 +130,66 @@ pre {
   border-left: 3px solid var(--dd-accent, #C2410C);
 }
 
+code.literal,
+:not(pre) > code {
+  background-color: #F2ECF9;
+  background-color: var(--dd-surface-alt, var(--dd-surface, #F2ECF9));
+  color: #111318;
+  color: var(--dd-code-fg, var(--dd-text, #111318));
+  -webkit-text-fill-color: currentColor;
+  border: 1px solid #D5CBE3;
+  border: 1px solid var(--dd-border, #D5CBE3);
+  border-radius: 3px;
+  padding: 0.08em 0.32em;
+}
+
+span.pre,
+code span.pre,
+code.literal span.pre {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
+
+a code,
+a code.literal {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+pre code,
+pre code.literal,
+div.highlight code,
+div.highlight code.literal,
+h1 code,
+h1 code.literal,
+h2 code,
+h2 code.literal,
+h3 code,
+h3 code.literal,
+h4 code,
+h4 code.literal,
+h5 code,
+h5 code.literal,
+h6 code,
+h6 code.literal,
+table thead th code,
+table thead th code.literal,
+div.code-block-caption code,
+div.code-block-caption code.literal {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
 blockquote.epigraph {
   background-color: #FAF8FC;
   background-color: var(--dd-surface, #FAF8FC);
@@ -222,6 +282,35 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
   background-color: var(--dd-bg, #111015);
 }
 
+body.doxtr-scheme-dark code.literal,
+body.doxtr-scheme-dark :not(pre) > code,
+body.dark code.literal,
+body.dark :not(pre) > code,
+html.dark code.literal,
+html.dark :not(pre) > code,
+html[data-theme="dark"] code.literal,
+html[data-theme="dark"] :not(pre) > code {
+  background-color: #241F2E;
+  background-color: var(--dd-surface-alt, var(--dd-surface, #241F2E));
+  color: #F3F1F8;
+  color: var(--dd-code-fg, var(--dd-text, #F3F1F8));
+  -webkit-text-fill-color: currentColor;
+  border-color: #362F45;
+  border-color: var(--dd-border, #362F45);
+}
+
+body.doxtr-scheme-dark a code,
+body.doxtr-scheme-dark a code.literal,
+body.dark a code,
+body.dark a code.literal,
+html.dark a code,
+html.dark a code.literal,
+html[data-theme="dark"] a code,
+html[data-theme="dark"] a code.literal {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
 @media (prefers-color-scheme: dark) {
   body.doxtr-scheme-auto {
     background-color: #111015;
@@ -282,6 +371,21 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
     color: var(--dd-text, #F3F1F8);
     border-color: #362F45;
     border-color: var(--dd-border, #362F45);
+  }
+  body.doxtr-scheme-auto code.literal,
+  body.doxtr-scheme-auto :not(pre) > code {
+    background-color: #241F2E;
+    background-color: var(--dd-surface-alt, var(--dd-surface, #241F2E));
+    color: #F3F1F8;
+    color: var(--dd-code-fg, var(--dd-text, #F3F1F8));
+    -webkit-text-fill-color: currentColor;
+    border-color: #362F45;
+    border-color: var(--dd-border, #362F45);
+  }
+  body.doxtr-scheme-auto a code,
+  body.doxtr-scheme-auto a code.literal {
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
   }
 }
 
@@ -436,4 +540,37 @@ html[data-theme="dark"] table.docutils tbody tr:nth-child(even) {
   color: var(--dd-text, #F3F1F8);
   border-color: #362F45;
   border-color: var(--dd-border, #362F45);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto :not(pre) > code {
+  background-color: #241F2E;
+  background-color: var(--dd-surface-alt, var(--dd-surface, #241F2E));
+  color: #F3F1F8;
+  color: var(--dd-code-fg, var(--dd-text, #F3F1F8));
+  -webkit-text-fill-color: currentColor;
+  border-color: #362F45;
+  border-color: var(--dd-border, #362F45);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto a code.literal {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }

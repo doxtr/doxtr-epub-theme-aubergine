@@ -35,7 +35,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_cover_style_defaults_contrast() -> None:
-    assert __version__ == "0.4.0"
+    assert __version__ == "0.4.1"
     for mode in ("light", "dark", "auto"):
         style = build_aubergine_cover_style(mode)
         assert get_contrast_ratio(style["title_color"], style["background_color"]) >= 4.5
@@ -499,6 +499,10 @@ epub_basename = "zero_ext_fonts"
     assert "@font-face" in tokens
     assert "Ubuntu-Light.ttf" in tokens
     assert "UbuntuMono-Regular.ttf" in tokens
+    core_arch_css = archive["_static/doxtr-epub-core.css"].decode("utf-8")
+    aub_arch_css = archive["_static/doxtr-epub-aubergine.css"].decode("utf-8")
+    assert "code.literal, span.pre" not in core_arch_css
+    assert "code.literal, span.pre" not in aub_arch_css
 
 
 def test_aubergine_table_header_apple_books_contrast_resilience() -> None:
@@ -517,3 +521,23 @@ def test_aubergine_table_header_apple_books_contrast_resilience() -> None:
     # Dark header text (#F3F1F8) stays >= 4.5:1 on both dark surface-alt and forced #000000
     assert get_contrast_ratio("#F3F1F8", "#241F2E") >= 4.5
     assert get_contrast_ratio("#F3F1F8", "#000000") >= 4.5
+
+    # Built Aubergine EPUB keeps inline verbatim literals single-boxed (span.pre unboxed)
+    core_css = (
+        Path(__file__).resolve().parent.parent.parent
+        / "doxtr-epub-theme-core-dev"
+        / "doxtr_epub_theme_core"
+        / "static"
+        / "doxtr-epub-core.css"
+    )
+    if core_css.is_file():
+        assert "code.literal, span.pre" not in core_css.read_text(encoding="utf-8")
+    assert "code.literal, span.pre" not in css
+    assert re.search(
+        r"span\.pre,\s*code\s+span\.pre,\s*code\.literal\s+span\.pre\s*\{[^}]*border:\s*none[^}]*padding:\s*0",
+        css,
+        re.S,
+    )
+    assert re.search(r"code\.literal,\s*:not\(pre\)\s*>\s*code\s*\{", css)
+    assert get_contrast_ratio("#111318", "#F2ECF9") >= 4.5
+    assert get_contrast_ratio("#F3F1F8", "#241F2E") >= 4.5

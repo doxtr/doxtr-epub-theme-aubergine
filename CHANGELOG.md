@@ -2,6 +2,12 @@
 
 All notable changes to `doxtr-epub-theme-aubergine` will be documented here.
 
+## [0.4.1] - 2026-12-06
+
+### Fixed
+
+- **Single-box inline verbatim styling (`code.literal` without `span.pre`).** Require `doxtr-epub-theme-core>=0.5.1` and add Aubergine light/dark and Apple Books fallbacks for single-boxed inline literals while keeping `span.pre`, links, headings, table headers, captions, and fenced code blocks clean.
+
 ## [0.4.0] - 2026-12-06
 
 ### Changed & Fixed
